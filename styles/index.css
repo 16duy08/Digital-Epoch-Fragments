@@ -1,0 +1,310 @@
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0; 
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh; 
+    background-color: white;
+
+}
+
+.content-section {
+    min-height: 100vh; 
+    padding: 50px 0;
+    box-sizing: border-box;
+    color: rgb(255, 255, 255); 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+#scene-1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Đặt nội dung vào giữa theo chiều dọc */
+    align-items: center; /* Đặt nội dung vào giữa theo chiều ngang */
+    text-align: center;
+    
+    background-image: url("../images/wires.png");
+    background-size: cover;       
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    background: linear-gradient(30deg, #529c8f, #d5dbd9, #ffffff, #a1e9dd);
+    background-size: 800% 800%;
+
+    -webkit-animation: Gradient 25s ease infinite;
+    -moz-animation: Gradient 25s ease infinite;
+    animation: Gradient 25s ease infinite;
+
+    filter: blur(0.5px);
+    -webkit-animation: Gradient 50s ease infinite;
+    
+
+}
+
+@-webkit-keyframes Gradient {
+    0%{background-position:11% 0%}
+    50%{background-position:90% 100%}
+    100%{background-position:11% 0%}
+}
+@-moz-keyframes Gradient {
+    0%{background-position:11% 0%}
+    50%{background-position:90% 100%}
+    100%{background-position:11% 0%}
+}
+@keyframes Gradient {
+    0%{background-position:11% 0%}
+    50%{background-position:90% 100%}
+    100%{background-position:11% 0%}
+}
+
+.box-wire {
+    /* 💥 KÍCH THƯỚC LỖ VUÔNG CỦA BẠN */
+    width: 93%; 
+    height: 93%; 
+    
+    /* 💥 ĐỊNH VỊ CHÍNH GIỮA MÀN HÌNH */
+    position: absolute;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); /* Căn giữa hoàn hảo */
+    
+    background-image: url("../images/squarewire.png"); 
+    background-size: cover;       
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 3; 
+    
+    /* Đảm bảo hình vuông sắc nét */
+    border-radius: 0;
+    overflow: hidden; 
+}
+
+
+.hero-content {
+    position: relative; 
+    z-index: 5;
+    color: rgb(255, 255, 255); 
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);    
+
+    top: 50%; 
+    left: 50%;
+    transform: translate(-60%, -180%);
+}
+
+.hero-content h1 {
+    font-size: 4.3vw; 
+    font-weight: bold;
+    letter-spacing: 0em; /* Khoảng cách giữa các chữ cái */
+    margin: 0; /* Xóa margin mặc định của h1 */
+}
+
+.subtitle-text-1 {
+    position: absolute;
+    bottom: 27%; /* Điều chỉnh vị trí từ dưới lên */
+    left: 45%;
+    transform: translateX(-90%);
+    z-index: 10;
+    
+    color: rgb(0, 0, 0); /* Màu chữ */
+    text-shadow: none;
+    font-size: 1.5vw; /* Kích thước chữ phụ đề, tương đối với viewport width */
+    max-width: 80%; /* Giới hạn độ rộng để chữ không quá dài */
+    text-align: left; /* Căn giữa chữ trong khối của nó */
+}
+
+.subtitle-text-1 p {
+    text-align: inherit;
+    margin: 0;
+    font-size: 1.3vw;
+    line-height: 1.7em;
+}
+
+
+.wire-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; 
+    
+
+    background-image: url("../images/wires.png");
+    background-size: cover;       
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 0.9; 
+}
+
+
+
+.glass-container {
+    height: 100%; 
+    width: 100%; 
+    padding: 30px 50px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); 
+    z-index: 3; 
+    position: absolute; /* Đặt nó độc lập với luồng chữ */
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); /* Dịch chuyển để căn giữa chính xác */
+
+    
+    mask: radial-gradient(circle at center, transparent 30px, black 35px);
+    -webkit-mask: radial-gradient(circle at center, transparent 30px, black 35px);
+    
+
+}
+
+
+.square-glass {
+    height: 150px; 
+    width: 450px; 
+    padding: 30px 50px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(40px); 
+    z-index: 11;
+    clip-path: inset(calc(50% - 150px) round 0);
+    position: absolute;
+    top: 420px; 
+    left: 40%;
+
+}
+
+
+.pixel-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Nằm trên wire-overlay (z-index 1) nhưng dưới glass-container (z-index 3) */
+    overflow: hidden; /* Quan trọng: Giấu các pixel khi chúng di chuyển ra ngoài */
+    pointer-events: none; /* Đảm bảo hiệu ứng không ngăn chặn tương tác chuột */
+}
+
+.pixel-blob {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8); /* Màu đen, độ mờ nhẹ */
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5); /* Phát sáng nhẹ màu đen */
+    border-radius: 2px;
+    opacity: 0;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-out;
+    transform: scale(0);
+    transform-origin: center center; /* Đảm bảo hiệu ứng phóng to/thu nhỏ chuẩn */
+    
+    /* Áp dụng animation chính */
+    animation: pixelPopupLoop 6s forwards infinite; 
+}
+
+.pixel-blob-1 { 
+    top: 15%; 
+    left: 20%; 
+    width: 25px; 
+    height: 15px;
+    animation-delay: 0s; 
+}
+.pixel-blob-2 { 
+    top: 60%; 
+    left: 80%; 
+    width: 30px; 
+    height: 20px;
+    animation-duration: 7s; 
+    animation-delay: 1.5s; 
+}
+.pixel-blob-3 { 
+    top: 85%; 
+    left: 45%; 
+    width: 20px; 
+    height: 12px;
+    animation-duration: 5s; 
+    animation-delay: 3s; 
+}
+.pixel-blob-4 { 
+    top: 30%; 
+    left: 70%; 
+    width: 25px; 
+    height: 18px;
+    animation-duration: 6.5s;
+    animation-delay: 4.2s;
+}
+.pixel-blob-5 { 
+    top: 75%; 
+    left: 10%; 
+    width: 25px; 
+    height: 25px;
+    animation-duration: 8s;
+    animation-delay: 5.5s;
+}
+
+.pixel-blob-6 {
+    top: 25%;
+    left: 55%;
+    width: 15px;
+    height: 15px;
+    animation-duration: 5.8s;
+    animation-delay: 0.5s; 
+}
+
+.pixel-blob-8 {
+    top: 40%;
+    left: 5%;
+    width: 10px;
+    height: 10px;
+    animation-duration: 4.5s; 
+    animation-delay: 4s;
+}
+
+.pixel-blob-9 {
+    top: 80%;
+    left: 70%;
+    width: 16px;
+    height: 16px;
+    animation-duration: 6s;
+    animation-delay: 5.1s;
+}
+
+.pixel-blob-10 {
+    top: 50%;
+    left: 35%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 7s;
+    animation-delay: 3.5s;
+}
+
+@keyframes pixelPopupLoop {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0); 
+    }
+    
+    10% {
+        opacity: 0.9; 
+        transform: translate(5px, -5px) scale(1.2); 
+    }
+
+    40% {
+        opacity: 0.8; 
+        transform: translate(-3px, 8px) scale(1); 
+    }
+    
+    70% {
+        opacity: 0.4;
+        transform: translate(8px, -10px) scale(0.9); 
+    }
+    
+    100% {
+        opacity: 0; 
+        transform: translate(15px, 0px) scale(0.5); 
+}
+
+}
